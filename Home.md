@@ -99,7 +99,42 @@ Some interesting notes:
 This structure and generic process handling is facilitated by [OGC APIs](https://ogcapi.ogc.org/). This API implements OGC API Records and Processes (and a thiny bit of Features).
 
 # state transition diagram 
-* the relation between states, transitions and the OMSA implementation
-* [[overview of functionality]]  
+![State Transition Diagram](https://github.com/OMSA-Open-Mobility-Sales-API/OMSA/blob/main/OMSA-STD.png)
+This STD shows the general process flows from OMSA. Most transitions correspond with an endpoint in the OMSA specification.
+
+## Transitions
+|Transition|Endpoint|Description|
+|---|---|---|
+| Offers | | | 
+|search offers| /processes/search-offers/execute | search for offer(s) |
+| Pre-sales | | | 
+|select offers| /processes/select-offers/execute | select the offer(s) into a single package, ready to modify or to purchase |
+|update traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
+|remove traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
+| Purchase | | | 
+|purchase offer| not implemented (yet) | directly purchase an offer, without configuring it |
+|purchase product| not implemented (yet) | directly purchase a ticket, or use a shared bike |
+|purchase package| /processes/purchase-package/execute | results in a pending package (not confirmed) |
+|release package| /processes/release-package/execute | release the selected offers in the package |
+|confirm package| /processes/confirm-package/execute | confirmation of the purchase |
+|rollback package| /processes/rollback-package/execute | the pending purchase is rolled back |
+| After sales | | | 
+|extend expiry time| /processes/extend-expiry-time/execute | extend the purchase window |
+|claim refund option| /processes/claim-refund-option/execute | claim one of the refund options |
+|confirm refund option| /processes/confirm-refund-option/execute | confirm the option to refund |
+
+As you can see, all endpoints have the same structure: 'processses', followed by an operation on a subject (like 'search' for 'offers') and 'execute'. This is result of the compliance with OGC API Processes. This meta-standard has a lot more advantages, like a standardized way to publish meta data of the complete implementation.
+
+## Data sets
+To support the transitions, there is also data required:
+|Dataset|Endpoint|Description| 
+|---|---|---|
+|Datasources|/collections/datasources/items|Specification of external datasources (like NeTEx)|
+|Ancillaries|/collections/ancillaries/items|Applicable ancillaries for a package (set of offers)|
+|Assets|/collection/ancillaries/items|Applicable assets for a leg (like seats, or bikes)|
+|Travel documents|/collections/travel-documents/items| References to tickets, and ways to open shared modes|
+|Refund options|/collections/refund-options/items| Refund options applicable for a travel, offer, ticket, ...|
+
+And again, a fixed structure: 'collections', followed by a collection name and 'items'. This time to comply with OGC API Records (and in case of ancillaries, even with OGC API Features, that returns geoJSON).
 
 # FAQ
