@@ -139,9 +139,11 @@ And again, a fixed structure: 'collections', followed by a collection name and '
 
 # FAQ
 
-* Q: Is this usable for zonal tickets?
-  A: Absolutely. It is possible to deliver offers with only products, like zonal tickets.
-* Q: Is it possible to use this for 'swipe-in-swipe-out' scenario?
-  A: Not yet, but due to the structure of the API, it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.
-* Q: Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?
-  A: OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.
+* Q: Is this usable for zonal tickets?  
+  A: Absolutely. It is possible to deliver offers with only products, like zonal tickets.  
+* Q: Is it possible to use this for 'swipe-in-swipe-out' scenario?  
+  A: Not yet, but due to the structure of the API (complying with OGC APIs), it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.  
+* Q: Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?  
+  A: OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.  
+* Q: We don't use a 2-step purchase process. Can OMSA facilitate a purchase, delivering directly a confirmed purchase?  
+  A: It can, but we don't want to make a lot of dialects. Therefore, we prescribe to return a PENDING package, but in the links, you can specify that the 'confirm-package' link is not mandatory. This implies that when the rollback expiry time has expired, the package will be confirmed automatically. When the 'confirm-package' link is mandatory to execute, it implies that an explicit confirm is required, otherwise the pending package will expire.
