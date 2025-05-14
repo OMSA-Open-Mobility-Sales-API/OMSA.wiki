@@ -47,18 +47,16 @@ The list of requirements can be long, including requests for luggage, PRM needs,
       "type": "offer",
       "properties": {
         "legs": [ {
-            "from": { "placeId": "JL:StopPoint:349-34123", "name": "Province Bl" },
-            "to": { "placeId": "JL:StopPoint:391-3459", "name": "Destination somewhere" },
-            "startTime": "2025-05-14T12:25:17.193Z",
-            "endTime": "2025-05-14T13:55:17.193Z",
             "id": "852a2cb0-35cb-4339-a091-510710c8e6cd",
             "type": "leg",
+            "from": { "placeId": "JL:StopPoint:349-34123", "name": "Province Bl" },
+            "to": { "placeId": "JL:StopPoint:391-3459", "name": "Destination somewhere" },
+            "startTime": "2025-05-14T12:25:17.193Z", "endTime": "2025-05-14T13:55:17.193Z",
             "traveller": "9f7f69ec-d68c-4751-8ec4-fd059f820cb8",
             "state": "not_started",
             "price": { "amount": 3.62, "currencyCode": "EUR" },
             "products": [ "FIRST_CLASS_TICKET" ],
-            "mode": "BUS",
-            "assets": [ { "assetId": "JL:ServiceJourney:394-33921", "name": "Line 35" } ],
+            "mode": "BUS", "assets": [ { "assetId": "JL:ServiceJourney:394-33921", "name": "Line 35" } ],
             "operator": { "organisationId": "4W", "name": "4W Travel org" } } ],
         "products": [ { "type": "product",
                         "productId": "FIRST_CLASS_TICKET",
@@ -93,7 +91,10 @@ Some interesting notes:
 * It uses a fixed structure, containing 'type', 'offers' (in other results, this might be 'ancillaries', or other collection names), 'properties' and 'links'. This structure is used in all responses.
 * It uses external data here again. Btw. a traveller ID can also be an external ID, like a reference to an eIDAS 2.0 wallet or account based ID.
 * It uses 'links' to specify the possible 'next steps'. In this case, the offer can be selected, the result will be a package (SALES OFFER PACKAGE in Transmodel terminology), that can be purchased.
+* Very often, the 'type' of an object is explicitly named, to make it understandable by human readers.
+* For the technical people: using 'numberMatched', 'numberReturned' and the links 'next' and 'prev', paging is supported by default, using parameters in the request like 'limit' and 'offset'. 
 
+This structure and generic process handling is facilitated by [OGC APIs](https://ogcapi.ogc.org/). This API implements OGC API Records and Processes (and a very thiny bit Features).
 
 # state transition diagram 
 * the relation between states, transitions and the OMSA implementation
