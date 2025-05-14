@@ -90,7 +90,7 @@ The list of requirements can be long, including requests for luggage, PRM needs,
 Some interesting notes:  
 * It uses a fixed structure, containing 'type', 'offers' (in other results, this might be 'ancillaries', or other collection names), 'properties' and 'links'. This structure is used in all responses.
 * It uses external data here again. Btw. a traveller ID can also be an external ID, like a reference to an eIDAS 2.0 wallet or account based ID.
-* It uses 'links' to specify the possible 'next steps'. In this case, the offer can be selected, the result will be a package (SALES OFFER PACKAGE in Transmodel terminology), that can be purchased.
+* It uses 'links' to specify the possible 'next steps'. In this case, the offer can be selected, the result will be a package (SALES OFFER PACKAGE in Transmodel terminology), that can be purchased. Very convenient, and allows operators to specify explicitly the process flow of their implementation).
 * Very often, the 'type' of an object is explicitly named, to make it understandable by human readers.
 * For the technical people: using 'numberMatched', 'numberReturned' and the links 'next' and 'prev', paging is supported by default, using parameters in the request like 'limit' and 'offset'. 
 
