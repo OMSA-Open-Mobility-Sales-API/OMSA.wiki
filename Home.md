@@ -13,6 +13,7 @@ In this use case, we describe how a traveller searches for travel options at the
 ## Search for options
 The traveller uses a reseller, who uses a trip planner. The trip planner requests travel options at 4W, one of the legs of the trip can be executed by 4W.
 
+### Request
 Reseller calls: https://4W.mobility/OMSA/v1/processes/search-offers/execute
 ```json
 { "inputs": {
@@ -38,6 +39,7 @@ A few things can be noted in this request:
 
 The list of requirements can be long, including requests for luggage, PRM needs, bikes, etc. But also to specify a specific ServiceJourney, or even a specific asset (bike, seat, etc). To create a simple request, we only added the requirement of a first class service.
 
+### Response
 4W can respond with a collection of offers (just one shown):
 ```json
 {
@@ -94,7 +96,7 @@ Some interesting notes:
 * Very often, the 'type' of an object is explicitly named, to make it understandable by human readers.
 * For the technical people: using 'numberMatched', 'numberReturned' and the links 'next' and 'prev', paging is supported by default, using parameters in the request like 'limit' and 'offset'. 
 
-This structure and generic process handling is facilitated by [OGC APIs](https://ogcapi.ogc.org/). This API implements OGC API Records and Processes (and a very thiny bit Features).
+This structure and generic process handling is facilitated by [OGC APIs](https://ogcapi.ogc.org/). This API implements OGC API Records and Processes (and a thiny bit of Features).
 
 # state transition diagram 
 * the relation between states, transitions and the OMSA implementation
