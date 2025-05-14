@@ -7,7 +7,7 @@
 * Return On Investment - structured & understandable  
 * Reuse (e.g. NeTEx, OTP outcomes)  
 
-# example use case: offer & book
+# example use case: search for offers
 In this use case, we describe how a traveller searches for travel options at the operator 4W, adds some personal details (because 4W does not allow anonymous travel) and purchases (`books`) the selected travel option. Btw, 4W is a bus operator, but it could have been any operator.
 
 ## Search for options
