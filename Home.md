@@ -105,20 +105,20 @@ This STD shows the general process flows from OMSA. Most transitions correspond 
 ## Transitions
 |Transition|Endpoint|Description|
 |---|---|---|
-| Offers | | | 
+| **Offers** | | | 
 |search offers| /processes/search-offers/execute | search for offer(s) |
-| Pre-sales | | | 
+| **Pre-sales** | | | 
 |select offers| /processes/select-offers/execute | select the offer(s) into a single package, ready to modify or to purchase |
 |update traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
 |remove traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
-| Purchase | | | 
+| **Purchase** | | | 
 |purchase offer| not implemented (yet) | directly purchase an offer, without configuring it |
 |purchase product| not implemented (yet) | directly purchase a ticket, or use a shared bike |
 |purchase package| /processes/purchase-package/execute | results in a pending package (not confirmed) |
 |release package| /processes/release-package/execute | release the selected offers in the package |
 |confirm package| /processes/confirm-package/execute | confirmation of the purchase |
 |rollback package| /processes/rollback-package/execute | the pending purchase is rolled back |
-| After sales | | | 
+| **After sales** | | | 
 |extend expiry time| /processes/extend-expiry-time/execute | extend the purchase window |
 |claim refund option| /processes/claim-refund-option/execute | claim one of the refund options |
 |confirm refund option| /processes/confirm-refund-option/execute | confirm the option to refund |
@@ -138,3 +138,10 @@ To support the transitions, there is also data required:
 And again, a fixed structure: 'collections', followed by a collection name and 'items'. This time to comply with OGC API Records (and in case of ancillaries, even with OGC API Features, that returns geoJSON).
 
 # FAQ
+
+* Q: Is this usable for zonal tickets?
+  A: Absolutely. It is possible to deliver offers with only products, like zonal tickets.
+* Q: Is it possible to use this for 'swipe-in-swipe-out' scenario?
+  A: Not yet, but due to the structure of the API, it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.
+* Q: Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?
+  A: OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.
