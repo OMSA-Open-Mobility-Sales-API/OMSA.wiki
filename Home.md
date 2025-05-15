@@ -38,17 +38,20 @@ Some key elements to highlight in this request:
 
 <details>
 <summary><b>place references</b></summary>
+<br>
 The `placeId` can be a direct reference to an external data source (i.e., data reuse). To support this, there's a dedicated endpoint: `/collections/datasources/items`.<br>
 This endpoint describes how to resolve external IDs, such as those starting with `"JL:StopPoint"`. These typically refer to entries in published <b>NeTEx</b> datasets.
 </details>
 
 <details>
 <summary><b>Transmodel concepts</b></summary>
+<br>
 Terms like `"type: service"`, `"age group"`, and `"travel specification"` map directly to concepts and attributes defined in the <b>Transmodel</b> conceptual framework.
 </details>
 
 <details>
 <summary><b>Requirements list</b></summary>
+<br>
 The list of requirements can be extensive — including, for example:<br>
 - Luggage  <br>
 - PRM (Persons with Reduced Mobility) needs  <br>
@@ -105,6 +108,7 @@ In this simplified example, we've only added a single requirement: <b>first-clas
 Some key elements:  
 <details>
 <summary><b>Consistent response structure</b></summary>
+<br>
   The response follows a fixed structure that includes:<br>
   - `type`<br>
   - `offers` (in other cases, this might be named `ancillaries` or some other plural name)<br>
@@ -116,12 +120,14 @@ Some key elements:
 
 <details>
 <summary><b>Use of external data</b></summary>  
+<br>
   External references are used again here.  <br>
   For example, a `traveller ID` can also be an external identifier — such as a reference to an <b>eIDAS 2.0 wallet</b> or an account-based identity.<br>
 </details>
 
 <details>
 <summary><b>Link-driven process flow</b></summary>  
+<br>
   The `links` object describes possible next steps.  <br>
   In this case, the offer can be selected, resulting in a package (a SALES OFFER PACKAGE in Transmodel terminology) that can be purchased afterwards.   <br>
   This approach allows operators to explicitly define the <b>flow</b> of their implementation — very convenient.<br>
@@ -129,11 +135,13 @@ Some key elements:
 
 <details>
 <summary><b>Explicit type declarations</b></summary>  
+<br>
   Object types are often explicitly stated in the response to improve human readability.<br>
 </details>
 
 <details>
 <summary><b>Built-in paging support</b></summary>  
+<br>
   For the technical audience: pagination is natively supported using properties like:<br>
   - `numberMatched`<br>
   - `numberReturned`<br>
@@ -145,6 +153,7 @@ Some key elements:
 
 <details>
 <summary><b>OGC APIs</b></summary>
+<br>
   This structured response pattern and process control are made possible through the use of <a href="https://ogcapi.ogc.org/">OGC APIs</a>. <br>
    <br>
   This API specifically implements:<br>
@@ -201,22 +210,28 @@ And again, a fixed structure: 'collections', followed by a collection name and '
 
 # FAQ
 
-❓Q: Is this usable for zonal tickets?  
-❗A: Absolutely. It is possible to deliver offers with only products, like zonal tickets. Even in the offer request, you can already specify the zones (if you have this information already up forehand).
+<details>
+<summary>Is this usable for zonal tickets?</summary>
+<br>
+Absolutely. It is possible to deliver offers with only products, like zonal tickets. Even in the offer request, you can already specify the zones (if you have this information already up forehand).
+</details>
 
----  
+<details>
+<summary>Is it possible to use this for 'swipe-in-swipe-out' scenario?  </summary>
+<br>
+Not yet, but due to the structure of the API (complying with OGC APIs), it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.  
+</details>
 
-❓Q: Is it possible to use this for 'swipe-in-swipe-out' scenario?  
-❗A: Not yet, but due to the structure of the API (complying with OGC APIs), it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.  
+<details>
+<summary>Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?  </summary>
+<br>
+OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.  
+</details>
 
----  
-
-❓Q: Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?  
-❗A: OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.  
-
----  
-
-❓Q: We don't use a 2-step purchase process. Can OMSA facilitate a purchase, delivering directly a confirmed purchase?  
-❗A: It can, but we don't want to make a lot of dialects. Therefore, we prescribe to return a PENDING package, but in the links, you can specify that the 'confirm-package' link is not mandatory. This implies that when the rollback expiry time has expired, the package will be confirmed automatically. When the 'confirm-package' link is mandatory to execute, it implies that an explicit confirm is required, otherwise the pending package will expire.
+<details>
+<summary>We don't use a 2-step purchase process. Can OMSA facilitate a purchase, delivering directly a confirmed purchase?</summary>  
+<br>
+It can, but we don't want to make a lot of dialects. Therefore, we prescribe to return a PENDING package, but in the links, you can specify that the 'confirm-package' link is not mandatory. This implies that when the rollback expiry time has expired, the package will be confirmed automatically. When the 'confirm-package' link is mandatory to execute, it implies that an explicit confirm is required, otherwise the pending package will expire.
+</details>
 
 ---  
