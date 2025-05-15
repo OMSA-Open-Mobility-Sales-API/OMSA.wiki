@@ -145,7 +145,7 @@ Some key elements:
 
 <details>
 <summary><b>OGC APIs</b></summary>
-  This structured response pattern and process control are made possible through the use of [OGC APIs](https://ogcapi.ogc.org/). <br>
+  This structured response pattern and process control are made possible through the use of <a href="https://ogcapi.ogc.org/">OGC APIs</a>. <br>
    <br>
   This API specifically implements:<br>
   - OGC API - Records<br>
