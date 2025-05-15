@@ -1,13 +1,13 @@
-# purpose
+# Purpose
 
-[tbd]
+[tbd, EG]
 
-# main objectives
+# Main objectives
 * Overarching modes
 * Return On Investment - structured & understandable  
 * Reuse (e.g. NeTEx, OTP outcomes)  
 
-# example use case: search for offers
+# Example use case
 In this use case, we describe how a traveller searches for travel options at the operator 4W, adds some personal details (because 4W does not allow anonymous travel) and purchases (`books`) the selected travel option. Btw, 4W is a bus operator, but it could have been any operator.
 
 ## Search for offers
@@ -33,13 +33,28 @@ Reseller calls: https://4W.mobility/OMSA/v1/processes/search-offers/execute
   }
 }
 ```
-A few things can be noted in this request:
-* the "placeId": it can be a direct reference to an external data source (`Reuse`). To facilitate this, there is another endpoint ( /collections/datasources/items ), which describes where to look when you bump into an external ID starting with e.g. 'JL:StopPoint'. This one probably will refer to a published NeTEx file.
-* wordings like 'type: service', 'age group', and '(travel) specification'. These are directly related to Transmodel concepts and attributes.
+Some key elements to highlight in this request:
 
-The list of requirements can be long, including requests for luggage, PRM needs, bikes, etc. But also to specify a specific ServiceJourney, or even a specific asset (bike, seat, etc). To create a simple request, we only added the requirement of a first class service.
+- **`placeId`**  
+  This can be a direct reference to an external data source (i.e., data reuse).  
+  To support this, there's a dedicated endpoint: `/collections/datasources/items`.
+  This endpoint describes how to resolve external IDs, such as those starting with `"JL:StopPoint"`. These typically refer to entries in published **NeTEx** datasets.
 
-If you want to know what information can be passed on to search for offers, click here: [[Search offer request]].
+- **Transmodel concepts**  
+  Terms like `"type: service"`, `"age group"`, and `"travel specification"` map directly to concepts and attributes defined in the **Transmodel** conceptual framework.
+
+- **Requirements list**  
+  The list of requirements can be extensive — including, for example:
+  - Luggage
+  - PRM (Persons with Reduced Mobility) needs
+  - Bicycles
+  - Specific `ServiceJourney`
+  - A particular asset (e.g., a designated bike or seat)
+
+  In this simplified example, we've only added a single requirement: **first-class service**.
+---
+
+👉 If you're interested in the full set of information that can be passed when searching for offers, check out: **[[Search offer request]]**.
 
 ### Response
 4W can respond with a collection of offers (just one shown):
@@ -50,7 +65,7 @@ If you want to know what information can be passed on to search for offers, clic
     { "id": "5232f7f8-bfab-4330-a8ad-0eecefa3921f",
       "type": "offer",
       "properties": {
-        "legs": [ ... ],
+        "legs": [...],
         "products": [ { "type": "product",
                         "productId": "FIRST_CLASS_TICKET",
                         "productName": "First class single trip ticket",
@@ -62,10 +77,10 @@ If you want to know what information can be passed on to search for offers, clic
       "links": [
         {
           "rel": "select-offers",
+          "description": "Select this offer",
+          "method": "POST",
           "href": "/v1/processes/select-offers/execute",
           "type": "application/json",
-          "method": "POST",
-          "description": "Select this offer",
           "body": {
               "inputs": { "type": "select_offers",
                           "timestamp": "2025-05-14T13:23:25.004Z",
@@ -80,41 +95,79 @@ If you want to know what information can be passed on to search for offers, clic
   "links": []
 }
 ```
-Some interesting notes:  
-* It uses a fixed structure, containing 'type', 'offers' (in other responses, this might be 'ancillaries', or other collection names), 'properties' and 'links'. This structure is used in all responses.
-* It uses external data here again. Btw. a traveller ID can also be an external ID, like a reference to an eIDAS 2.0 wallet or account based ID.
-* It uses 'links' to specify the possible 'next steps'. In this case, the offer can be selected, the result will be a package (SALES OFFER PACKAGE in Transmodel terminology), that can be purchased. Very convenient, and allows operators to specify explicitly the process flow of their implementation).
-* Very often, the 'type' of an object is explicitly named, to make it understandable by human readers.
-* For the technical people: using 'numberMatched', 'numberReturned' and the links 'next' and 'prev', paging is supported by default, using parameters in the request like 'limit' and 'offset'. 
+Some key elements:  
+- **Consistent response structure**  
+  The response follows a fixed structure that includes:
+  - `type`
+  - `offers` (in other cases, this might be named `ancillaries` or some other plural name)
+  - `properties`
+  - `links`  
+  
+  This structure is reused across all responses, ensuring consistency.
 
-This structure and generic process handling is facilitated by [OGC APIs](https://ogcapi.ogc.org/). This API implements OGC API Records and Processes (and a thiny bit of Features).
+- **Use of external data**  
+  External references are used again here.  
+  For example, a `traveller ID` can also be an external identifier — such as a reference to an **eIDAS 2.0 wallet** or an account-based identity.
 
-# state transition diagram 
+- **Link-driven process flow**  
+  The `links` object describes possible next steps.  
+  In this case, the offer can be **selected**, resulting in a **package** (a *SALES OFFER PACKAGE* in Transmodel terminology) that can be purchased afterwards.   
+  This approach allows operators to explicitly define the **flow** of their implementation — very convenient.
+
+- **Explicit type declarations**  
+  Object types are often explicitly stated in the response to improve human readability.
+
+- **Built-in paging support**  
+  For the technical audience: pagination is natively supported using properties like:
+  - `numberMatched`
+  - `numberReturned`
+  - links { `rel`: `next` }
+  - and links { `rel`: `prev` }  
+  
+  Clients can control pagination using OGCs default query parameters like `limit` and `offset`.
+
+- **OGC APIs**
+  This structured response pattern and process control are made possible through the use of **[OGC APIs](https://ogcapi.ogc.org/)**. 
+   
+  This API specifically implements:
+  - **OGC API - Records**
+  - **OGC API - Processes**
+  - (and a minimal use of **Features**)
+
+---
+
+# State transition diagram 
+This STD shows the general process flows from OMSA. Most transitions correspond with an endpoint in the OMSA specification.  
+
 ![State Transition Diagram](https://github.com/OMSA-Open-Mobility-Sales-API/OMSA/blob/main/OMSA-STD.png)
-This STD shows the general process flows from OMSA. Most transitions correspond with an endpoint in the OMSA specification.
 
 ## Transitions
 |Transition|Endpoint|Description|
 |---|---|---|
-| **Offers** | | | 
+|➡️ **Offers** | | | 
 |search offers| /processes/search-offers/execute | search for offer(s) |
-| **Pre-sales** | | | 
+||||
+|➡️ **Pre-sales** | | | 
 |select offers| /processes/select-offers/execute | select the offer(s) into a single package, ready to modify or to purchase |
 |update traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
 |remove traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
-| **Purchase** | | | 
+||||
+|➡️ **Purchase** | | | 
 |purchase offer| not implemented (yet) | directly purchase an offer, without configuring it |
 |purchase product| not implemented (yet) | directly purchase a ticket, or use a shared bike |
 |purchase package| /processes/purchase-package/execute | results in a pending package (not confirmed) |
 |release package| /processes/release-package/execute | release the selected offers in the package |
 |confirm package| /processes/confirm-package/execute | confirmation of the purchase |
 |rollback package| /processes/rollback-package/execute | the pending purchase is rolled back |
-| **After sales** | | | 
+||||
+|➡️ **After sales** | | | 
 |extend expiry time| /processes/extend-expiry-time/execute | extend the purchase window |
 |claim refund option| /processes/claim-refund-option/execute | claim one of the refund options |
 |confirm refund option| /processes/confirm-refund-option/execute | confirm the option to refund |
 
-As you can see, all endpoints have the same structure: 'processses', followed by an operation on a subject (like 'search' for 'offers') and 'execute'. This is result of the compliance with OGC API Processes. This meta-standard has a lot more advantages, like a standardized way to publish meta data of the complete implementation.
+OGC API Processes: **/processes/**{operation}-{subject}**/execute**  
+
+As you can see, all endpoints have the same structure: 'processes', followed by an operation on a subject (like 'search' for 'offers') and 'execute'. This is result of the compliance with OGC API Processes. This meta-standard has a lot more advantages, like a standardized way to publish meta data of the complete implementation.
 
 ## Data sets
 To support the transitions, there is also data required:
@@ -126,15 +179,28 @@ To support the transitions, there is also data required:
 |Travel documents|/collections/travel-documents/items| References to tickets, and ways to open shared modes|
 |Refund options|/collections/refund-options/items| Refund options applicable for a travel, offer, ticket, ...|
 
+OGC API Records (/Features): **/collections/**{collection name}**/items**  
+
 And again, a fixed structure: 'collections', followed by a collection name and 'items'. This time to comply with OGC API Records (and in case of ancillaries, even with OGC API Features, that returns geoJSON).
 
 # FAQ
 
-* Q: Is this usable for zonal tickets?  
-  A: Absolutely. It is possible to deliver offers with only products, like zonal tickets.  
-* Q: Is it possible to use this for 'swipe-in-swipe-out' scenario?  
-  A: Not yet, but due to the structure of the API (complying with OGC APIs), it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.  
-* Q: Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?  
-  A: OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.  
-* Q: We don't use a 2-step purchase process. Can OMSA facilitate a purchase, delivering directly a confirmed purchase?  
-  A: It can, but we don't want to make a lot of dialects. Therefore, we prescribe to return a PENDING package, but in the links, you can specify that the 'confirm-package' link is not mandatory. This implies that when the rollback expiry time has expired, the package will be confirmed automatically. When the 'confirm-package' link is mandatory to execute, it implies that an explicit confirm is required, otherwise the pending package will expire.
+❓Q: Is this usable for zonal tickets?  
+❗A: Absolutely. It is possible to deliver offers with only products, like zonal tickets. Even in the offer request, you can already specify the zones (if you have this information already up forehand).
+
+---  
+
+❓Q: Is it possible to use this for 'swipe-in-swipe-out' scenario?  
+❗A: Not yet, but due to the structure of the API (complying with OGC APIs), it is not hard to extend it. A /processes/swipe-in-product/execute or something like that can be arranged.  
+
+---  
+
+❓Q: Relying on existing (local) data sources makes it hard to resell e.g. abroad. How would you address this?  
+❗A: OMSA focusses on standardizing the process, not the products. This opens up possibilities to migrate from existing, often peer-2-peer solutions to more commonly accepted specification, without breaking the bank.  
+
+---  
+
+❓Q: We don't use a 2-step purchase process. Can OMSA facilitate a purchase, delivering directly a confirmed purchase?  
+❗A: It can, but we don't want to make a lot of dialects. Therefore, we prescribe to return a PENDING package, but in the links, you can specify that the 'confirm-package' link is not mandatory. This implies that when the rollback expiry time has expired, the package will be confirmed automatically. When the 'confirm-package' link is mandatory to execute, it implies that an explicit confirm is required, otherwise the pending package will expire.
+
+---  
