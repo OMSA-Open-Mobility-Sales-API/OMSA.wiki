@@ -63,7 +63,7 @@ There are many requirements. Luckily, you can specify already in the meta data w
 * equipment
 * should it be cancellable, etc
 
-## Exchange
+# Exchange
 At the end, you can specify a package you have bought earlier, and you want to exchange it for another.
 
 # OGC Compliance
