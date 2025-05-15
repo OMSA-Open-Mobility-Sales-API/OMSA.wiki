@@ -33,25 +33,31 @@ Reseller calls: https://4W.mobility/OMSA/v1/processes/search-offers/execute
   }
 }
 ```
+
 Some key elements to highlight in this request:
 
-- **`placeId`**  
-  This can be a direct reference to an external data source (i.e., data reuse).  
-  To support this, there's a dedicated endpoint: `/collections/datasources/items`.
-  This endpoint describes how to resolve external IDs, such as those starting with `"JL:StopPoint"`. These typically refer to entries in published **NeTEx** datasets.
+<details>
+<summary><b>place references</b></summary>
+The `placeId` can be a direct reference to an external data source (i.e., data reuse). To support this, there's a dedicated endpoint: `/collections/datasources/items`.<br>
+This endpoint describes how to resolve external IDs, such as those starting with `"JL:StopPoint"`. These typically refer to entries in published <b>NeTEx</b> datasets.
+</details>
 
-- **Transmodel concepts**  
-  Terms like `"type: service"`, `"age group"`, and `"travel specification"` map directly to concepts and attributes defined in the **Transmodel** conceptual framework.
+<details>
+<summary><b>Transmodel concepts</b></summary>
+Terms like `"type: service"`, `"age group"`, and `"travel specification"` map directly to concepts and attributes defined in the <b>Transmodel</b> conceptual framework.
+</details>
 
-- **Requirements list**  
-  The list of requirements can be extensive — including, for example:
-  - Luggage
-  - PRM (Persons with Reduced Mobility) needs
-  - Bicycles
-  - Specific `ServiceJourney`
-  - A particular asset (e.g., a designated bike or seat)
-
-  In this simplified example, we've only added a single requirement: **first-class service**.
+<details>
+<summary><b>Requirements list</b></summary>
+The list of requirements can be extensive — including, for example:<br>
+- Luggage  <br>
+- PRM (Persons with Reduced Mobility) needs  <br>
+- Bicycles  <br>
+- Specific `ServiceJourney`  <br>
+- A particular asset (e.g., a designated bike or seat)  <br>
+<br>
+In this simplified example, we've only added a single requirement: **first-class service**.
+</details>
 ---
 
 👉 If you're interested in the full set of information that can be passed when searching for offers, check out: **[[Search offer request]]**.
