@@ -161,30 +161,27 @@ This STD shows the general process flows from OMSA. Most transitions correspond 
 ![State Transition Diagram](https://github.com/OMSA-Open-Mobility-Sales-API/OMSA/blob/main/OMSA-STD.png)
 
 ## Transitions
-|Transition|Endpoint|Description|
-|---|---|---|
-|➡️ **Offers** | | | 
-|search offers| /processes/search-offers/execute | search for offer(s) |
-||||
-|➡️ **Pre-sales** | | | 
-|select offers| /processes/select-offers/execute | select the offer(s) into a single package, ready to modify or to purchase |
-|update traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
-|remove traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
-||||
-|➡️ **Purchase** | | | 
-|purchase offer| not implemented (yet) | directly purchase an offer, without configuring it |
-|purchase product| not implemented (yet) | directly purchase a ticket, or use a shared bike |
-|purchase package| /processes/purchase-package/execute | results in a pending package (not confirmed) |
-|release package| /processes/release-package/execute | release the selected offers in the package |
-|confirm package| /processes/confirm-package/execute | confirmation of the purchase |
-|rollback package| /processes/rollback-package/execute | the pending purchase is rolled back |
-||||
-|➡️ **After sales** | | | 
-|extend expiry time| /processes/extend-expiry-time/execute | extend the purchase window |
-|claim refund option| /processes/claim-refund-option/execute | claim one of the refund options |
-|confirm refund option| /processes/confirm-refund-option/execute | confirm the option to refund |
+|Module|Transition|Endpoint|Description|
+|---|---|---|---|
+|➡️ **Offers** | | | |
+||search offers| /processes/search-offers/execute | search for offer(s) |
+|➡️ **Pre-sales** | | | |
+||select offers| /processes/select-offers/execute | select the offer(s) into a single package, ready to modify or to purchase |
+||update traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
+||remove traveller| /processes/update-traveller/execute | update traveller (name, cards, licenses etc) |
+|➡️ **Purchase** | | | |
+||purchase offer| not implemented (yet) | directly purchase an offer, without configuring it |
+||purchase product| not implemented (yet) | directly purchase a ticket, or use a shared bike |
+||purchase package| /processes/purchase-package/execute | results in a pending package (not confirmed) |
+||release package| /processes/release-package/execute | release the selected offers in the package |
+||confirm package| /processes/confirm-package/execute | confirmation of the purchase |
+||rollback package| /processes/rollback-package/execute | the pending purchase is rolled back |
+|➡️ **After sales** | | | |
+||extend expiry time| /processes/extend-expiry-time/execute | extend the purchase window |
+||claim refund option| /processes/claim-refund-option/execute | claim one of the refund options |
+||confirm refund option| /processes/confirm-refund-option/execute | confirm the option to refund |
 
-OGC API Processes: **/processes/**{operation}-{subject}**/execute**  
+Pattern: **/processes/**{operation}-{subject}**/execute**  
 
 As you can see, all endpoints have the same structure: 'processes', followed by an operation on a subject (like 'search' for 'offers') and 'execute'. This is result of the compliance with OGC API Processes. This meta-standard has a lot more advantages, like a standardized way to publish meta data of the complete implementation.
 
@@ -198,7 +195,7 @@ To support the transitions, there is also data required:
 |Travel documents|/collections/travel-documents/items| References to tickets, and ways to open shared modes|
 |Refund options|/collections/refund-options/items| Refund options applicable for a travel, offer, ticket, ...|
 
-OGC API Records (/Features): **/collections/**{collection name}**/items**  
+Pattern: **/collections/**{collection name}**/items**  
 
 And again, a fixed structure: 'collections', followed by a collection name and 'items'. This time to comply with OGC API Records (and in case of ancillaries, even with OGC API Features, that returns geoJSON).
 
