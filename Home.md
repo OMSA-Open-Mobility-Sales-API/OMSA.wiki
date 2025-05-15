@@ -10,7 +10,7 @@
 # example use case: search for offers
 In this use case, we describe how a traveller searches for travel options at the operator 4W, adds some personal details (because 4W does not allow anonymous travel) and purchases (`books`) the selected travel option. Btw, 4W is a bus operator, but it could have been any operator.
 
-## Search for options
+## Search for offers
 The traveller uses a reseller, who uses a trip planner. The trip planner requests travel options at 4W, one of the legs of the trip can be executed by 4W.
 
 ### Request
@@ -39,6 +39,8 @@ A few things can be noted in this request:
 
 The list of requirements can be long, including requests for luggage, PRM needs, bikes, etc. But also to specify a specific ServiceJourney, or even a specific asset (bike, seat, etc). To create a simple request, we only added the requirement of a first class service.
 
+If you want to know what information can be passed on to search for offers, click here: [[Search offer request]].
+
 ### Response
 4W can respond with a collection of offers (just one shown):
 ```json
@@ -48,18 +50,7 @@ The list of requirements can be long, including requests for luggage, PRM needs,
     { "id": "5232f7f8-bfab-4330-a8ad-0eecefa3921f",
       "type": "offer",
       "properties": {
-        "legs": [ {
-            "id": "852a2cb0-35cb-4339-a091-510710c8e6cd",
-            "type": "leg",
-            "from": { "placeId": "JL:StopPoint:349-34123", "name": "Province Bl" },
-            "to": { "placeId": "JL:StopPoint:391-3459", "name": "Destination somewhere" },
-            "startTime": "2025-05-14T12:25:17.193Z", "endTime": "2025-05-14T13:55:17.193Z",
-            "traveller": "9f7f69ec-d68c-4751-8ec4-fd059f820cb8",
-            "state": "not_started",
-            "price": { "amount": 3.62, "currencyCode": "EUR" },
-            "products": [ "FIRST_CLASS_TICKET" ],
-            "mode": "BUS", "assets": [ { "assetId": "JL:ServiceJourney:394-33921", "name": "Line 35" } ],
-            "operator": { "organisationId": "4W", "name": "4W Travel org" } } ],
+        "legs": [ ... ],
         "products": [ { "type": "product",
                         "productId": "FIRST_CLASS_TICKET",
                         "productName": "First class single trip ticket",
@@ -90,7 +81,7 @@ The list of requirements can be long, including requests for luggage, PRM needs,
 }
 ```
 Some interesting notes:  
-* It uses a fixed structure, containing 'type', 'offers' (in other results, this might be 'ancillaries', or other collection names), 'properties' and 'links'. This structure is used in all responses.
+* It uses a fixed structure, containing 'type', 'offers' (in other responses, this might be 'ancillaries', or other collection names), 'properties' and 'links'. This structure is used in all responses.
 * It uses external data here again. Btw. a traveller ID can also be an external ID, like a reference to an eIDAS 2.0 wallet or account based ID.
 * It uses 'links' to specify the possible 'next steps'. In this case, the offer can be selected, the result will be a package (SALES OFFER PACKAGE in Transmodel terminology), that can be purchased. Very convenient, and allows operators to specify explicitly the process flow of their implementation).
 * Very often, the 'type' of an object is explicitly named, to make it understandable by human readers.
