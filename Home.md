@@ -56,8 +56,9 @@ The list of requirements can be extensive — including, for example:<br>
 - Specific `ServiceJourney`  <br>
 - A particular asset (e.g., a designated bike or seat)  <br>
 <br>
-In this simplified example, we've only added a single requirement: **first-class service**.
+In this simplified example, we've only added a single requirement: <b>first-class service</b>.
 </details>
+
 ---
 
 👉 If you're interested in the full set of information that can be passed when searching for offers, check out: **[[Search offer request]]**.
@@ -102,43 +103,55 @@ In this simplified example, we've only added a single requirement: **first-class
 }
 ```
 Some key elements:  
-- **Consistent response structure**  
-  The response follows a fixed structure that includes:
-  - `type`
-  - `offers` (in other cases, this might be named `ancillaries` or some other plural name)
-  - `properties`
-  - `links`  
-  
-  This structure is reused across all responses, ensuring consistency.
+<details>
+<summary><b>Consistent response structure</b></summary>
+  The response follows a fixed structure that includes:<br>
+  - `type`<br>
+  - `offers` (in other cases, this might be named `ancillaries` or some other plural name)<br>
+  - `properties`<br>
+  - `links`  <br>
+  <br>
+  This structure is reused across all responses, ensuring consistency.<br>
+</details>
 
-- **Use of external data**  
-  External references are used again here.  
-  For example, a `traveller ID` can also be an external identifier — such as a reference to an **eIDAS 2.0 wallet** or an account-based identity.
+<details>
+<summary><b>Use of external data</b></summary>  
+  External references are used again here.  <br>
+  For example, a `traveller ID` can also be an external identifier — such as a reference to an <b>eIDAS 2.0 wallet</b> or an account-based identity.<br>
+</details>
 
-- **Link-driven process flow**  
-  The `links` object describes possible next steps.  
-  In this case, the offer can be **selected**, resulting in a **package** (a *SALES OFFER PACKAGE* in Transmodel terminology) that can be purchased afterwards.   
-  This approach allows operators to explicitly define the **flow** of their implementation — very convenient.
+<details>
+<summary><b>Link-driven process flow</b></summary>  
+  The `links` object describes possible next steps.  <br>
+  In this case, the offer can be selected, resulting in a package (a SALES OFFER PACKAGE in Transmodel terminology) that can be purchased afterwards.   <br>
+  This approach allows operators to explicitly define the <b>flow</b> of their implementation — very convenient.<br>
+</details>
 
-- **Explicit type declarations**  
-  Object types are often explicitly stated in the response to improve human readability.
+<details>
+<summary><b>Explicit type declarations</b></summary>  
+  Object types are often explicitly stated in the response to improve human readability.<br>
+</details>
 
-- **Built-in paging support**  
-  For the technical audience: pagination is natively supported using properties like:
-  - `numberMatched`
-  - `numberReturned`
-  - links { `rel`: `next` }
-  - and links { `rel`: `prev` }  
-  
-  Clients can control pagination using OGCs default query parameters like `limit` and `offset`.
+<details>
+<summary><b>Built-in paging support</b></summary>  
+  For the technical audience: pagination is natively supported using properties like:<br>
+  - `numberMatched`<br>
+  - `numberReturned`<br>
+  - links { `rel`: `next` }<br>
+  - and links { `rel`: `prev` }<br>  
+  <br>
+  Clients can control pagination using OGCs default query parameters like `limit` and `offset`.<br>
+</details>
 
-- **OGC APIs**
-  This structured response pattern and process control are made possible through the use of **[OGC APIs](https://ogcapi.ogc.org/)**. 
-   
-  This API specifically implements:
-  - **OGC API - Records**
-  - **OGC API - Processes**
-  - (and a minimal use of **Features**)
+<details>
+<summary><b>OGC APIs</b></summary>
+  This structured response pattern and process control are made possible through the use of [OGC APIs](https://ogcapi.ogc.org/). <br>
+   <br>
+  This API specifically implements:<br>
+  - OGC API - Records<br>
+  - OGC API - Processes<br>
+  - (and a minimal use of Features)<br>
+</details>
 
 ---
 
