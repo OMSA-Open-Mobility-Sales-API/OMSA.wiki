@@ -1,32 +1,41 @@
-# Search offer request
+[home](https://github.com/OMSA-Open-Mobility-Sales-API/OMSA/wiki)
 
-This request can contain this information:
-* a travel specification
+The search-offer request can contain this information:
+* a travel specification (generic) OR a trip pattern (to connect to trip planners output)
+* a list of travellers, including their details and requirements.
+
+# Travel specification
   * start location & time
   * end location & time
   * and vias
   * all places can refer to external data sources (like VJ:StopPoint:3942), use the predefined prefix 'GPS' (like GPS:5.2343,23.34920) or refer to a user defined place, also placed in the request.
 
-* a trip pattern
+# Trip pattern
   * delivered by a trip planner
   * specifying service journeys
   * places (most likely only external specified stoppoints) as from and to
   * an operation date
 
-* a list of travellers. The travellers are anonymous travellers (user profiles), individual travellers or travelling assets (a rare exception where you have to specify the car, instead of the traveller(s) inside).
+# Travellers
+The travellers are anonymous travellers (user profiles), individual travellers or travelling assets (a rare exception where you have to specify the car, instead of the traveller(s) inside).
   * user profile:
     * count (number of anonymous travellers in this travel party)
     * min/max age or ageGroup
     * min/max height
     * local resident
     * gender limitations
+    * entitlements
+    * requirements
   * individual traveller:
     * age
     * full name
     * a reference to the customer
+    * entitlements
+    * requirements
   * travelling asset:
     * reference (to e.g. a license plate)
 
+## Entitlements
 For each traveller, it is possible to enlist 'entitlements' (who are you, what do you have?) and requirements (what are you looking for?).  
 The possible entitlements are:
 * real life entitlements (I'm a soldier, or a student)
@@ -37,6 +46,7 @@ The possible entitlements are:
 * commercial profiles, like the company promotion code, voucher codes, etc.  
 If you don't use all entitlements, you can specify this already in the meta data endpoint /api.
 
+## Requirements
 There are many requirements. Luckily, you can specify already in the meta data which requirements you take into account. 
 * organisational (I want to travel using DSB)
 * spot reservation (I want to reserve a car spot for a car of x meter long), or just a seat location, if you have the seat plan.
@@ -53,9 +63,14 @@ There are many requirements. Luckily, you can specify already in the meta data w
 * equipment
 * should it be cancellable, etc
 
+## Exchange
 At the end, you can specify a package you have bought earlier, and you want to exchange it for another.
 
+# OGC Compliance
+
 The request complies to the OGC API Processes standard, so all data can be found in the 'inputs' object, and there is a 'subscriber' element at the bottom, to specify the callback URL whenever the request is an asynchronous request.
+
+# Example
 
 An example request for requesting offers, to go from a stop place to a specific address, for an account based traveller, requesting to bring a bike and he/she needs assistance to board.
 ```json
